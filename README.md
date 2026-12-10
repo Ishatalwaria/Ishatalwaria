@@ -91,11 +91,4 @@ Budgets with 80%/100% alerts, charts, and CSV/PDF export.
 - **DCRUST, Murthal**: B.Tech CSE · CGPA 8.69 · 2022–2026  
 - **DAV Centenary Public School, Sirsa**: Class XII (PCM) · 94.8%  
 
----
 
-## 📊 GitHub Stats  
-
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=Ishatalwaria&show_icons=true&hide_border=true&theme=tokyonight" height="165"/>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=Ishatalwaria&layout=compact&hide_border=true&theme=tokyonight&exclude_repo=food_order_website,portfolio,calculator" height="165"/>
-</p>
