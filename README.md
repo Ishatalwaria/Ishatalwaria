@@ -42,7 +42,6 @@ Generates role-specific interview questions (tailored to your resume if you add 
 - **RAG pipeline from scratch:** chunking, Gemini embeddings, MongoDB vector search with per-user filtering  
 - **Durable job queue on MongoDB:** question generation and grading run in the background, with atomic claims, retries with backoff and idempotent jobs  
 - **Measured grader:** 95% agreement with hand-labelled scores and 100% on prompt-injection cases in a 20-case eval  
-- **Tested in CI:** 88 API tests, React tests, and Playwright end-to-end tests including the signed-in interview flow  
 
 ```mermaid
 flowchart LR
