@@ -13,18 +13,19 @@
 I'm a backend-focused software developer. I build reliable backends with **Django, Kafka, RabbitMQ and PostgreSQL**. I graduated in 2026 (B.Tech CSE), interned at **Bombay Shaving Company** and **Aarohin Technologies**, and can join immediately. **Open to SDE and backend roles.**
 
 <p align="center">
-  <img src="assets/stats.svg" width="100%" alt="1,000+ DSA problems solved, LeetCode rating 1751, 15,000+ events per minute in EventFlow, B.Tech CSE CGPA 8.69">
+  <img src="assets/stats.svg" width="100%" alt="1,000+ DSA problems solved, LeetCode rating 1751, 15,000+ events per minute ingested in EventFlow, B.Tech CSE CGPA 8.69">
 </p>
 
 ## 🚀 Featured projects
 
 <p align="center">
-  <a href="https://github.com/Ishatalwaria/eventflow-ai"><img src="assets/project-eventflow.svg" width="100%" alt="EventFlow AI, event-driven workflow platform: 15,000+ events per minute with zero loss, 2.3× throughput, 8× faster auth"></a>
+  <a href="https://github.com/Ishatalwaria/eventflow-ai"><img src="assets/project-eventflow.svg" width="100%" alt="EventFlow AI, event-driven workflow platform: 15,000+ events per minute ingested and relayed to Kafka, 2.3× faster ingestion, 8× faster auth"></a>
 </p>
 
 ### ⚡ [EventFlow AI](https://github.com/Ishatalwaria/eventflow-ai): event-driven workflow platform
 
 - **No lost events:** each event and its outbox message are saved in one PostgreSQL transaction, then relayed to Kafka
+- **Load-tested:** 15,000+ events a minute accepted and relayed to Kafka on a laptop, up 2.3× ([full report, including where it slows down](https://github.com/Ishatalwaria/eventflow-ai/blob/main/docs/load-test-report.md))
 - **Failures are handled:** RabbitMQ saga workers retry with backoff and move permanent failures to a dead-letter queue
 - **AI incident assistant:** Gemini explains why a workflow failed
 
