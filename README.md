@@ -30,21 +30,9 @@ I'm a backend-focused software developer. I build reliable backends with **Djang
 
 **How an event flows through it**
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0e1735','primaryTextColor':'#eaf1ff','primaryBorderColor':'#3fdcff','lineColor':'#4a8fd8','edgeLabelBackground':'#16234a','textColor':'#eaf1ff','fontSize':'16px'}}}%%
-flowchart LR
-    A[API · Django] -->|single txn| B[(PostgreSQL<br/>+ Outbox)]
-    B -->|SKIP LOCKED relay| C[[Kafka]]
-    C --> D[[RabbitMQ]]
-    D --> E[Saga Workers]
-    E -->|retry / DLQ| D
-    E --> F[(ClickHouse<br/>analytics)]
-    E -.failed.-> G[Gemini<br/>incident assistant]
-    classDef hot fill:#3a2a0a,stroke:#ffb547,color:#ffffff,stroke-width:2px
-    classDef ai fill:#10352b,stroke:#2fe6a0,color:#ffffff,stroke-width:2px
-    class C,D hot
-    class G ai
-```
+<p align="center">
+  <a href="https://github.com/Ishatalwaria/eventflow-ai"><img src="assets/flow-eventflow.svg" width="100%" alt="EventFlow AI architecture: the API saves the event and outbox message to PostgreSQL in a single transaction, a SKIP LOCKED relay sends it to Kafka, then RabbitMQ, then saga workers. Failures go to retry or the dead-letter queue. Workers write analytics to ClickHouse, and failed workflows go to the Gemini incident assistant."></a>
+</p>
 
 <a href="https://github.com/Ishatalwaria/eventflow-ai"><img src="https://img.shields.io/badge/View_code-0E1735?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="View code"></a>
 
@@ -62,20 +50,9 @@ flowchart LR
 
 **How an answer gets graded**
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#0e1735','primaryTextColor':'#eaf1ff','primaryBorderColor':'#3fdcff','lineColor':'#4a8fd8','edgeLabelBackground':'#16234a','textColor':'#eaf1ff','fontSize':'16px'}}}%%
-flowchart LR
-    U[React client] -->|setup / answer · 202| A[Express API]
-    A --> Q[(MongoDB<br/>job queue)]
-    Q --> W[Workers]
-    W -->|RAG context| R[(Knowledge base<br/>+ resume vectors)]
-    W --> G[Gemini]
-    W -->|scores + report| D[(MongoDB)]
-    classDef hot fill:#3a2a0a,stroke:#ffb547,color:#ffffff,stroke-width:2px
-    classDef ai fill:#10352b,stroke:#2fe6a0,color:#ffffff,stroke-width:2px
-    class Q,W hot
-    class G ai
-```
+<p align="center">
+  <a href="https://github.com/Ishatalwaria/Prepbuddy"><img src="assets/flow-prepbuddy.svg" width="100%" alt="PrepBuddy architecture: the React client sends setup or answers to the Express API, which returns 202 and adds a job to a MongoDB queue. Workers take the job, get RAG context from the knowledge base and resume vectors, call Gemini, and save scores and the report to MongoDB."></a>
+</p>
 
 <a href="https://prepbuddy-blond.vercel.app/"><img src="https://img.shields.io/badge/Try_it_live-FFB547?style=for-the-badge&amp;logo=vercel&amp;logoColor=black" alt="Try it live"></a> <a href="https://github.com/Ishatalwaria/Prepbuddy"><img src="https://img.shields.io/badge/View_code-0E1735?style=for-the-badge&amp;logo=github&amp;logoColor=white" alt="View code"></a>
 
